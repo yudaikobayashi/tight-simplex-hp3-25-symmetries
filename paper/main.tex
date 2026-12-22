@@ -1,0 +1,198 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\im}{\operatorname{Im}\HH}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cj}[1]{\overline{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bi}{\mathbf i}
+\newcommand{\bj}{\mathbf j}
+\newcommand{\I}{\sqrt{-1}}
+\title[Tight simplices of $25$ points]{Symmetries of a tight simplex of \texorpdfstring{$25$}{25} points in \texorpdfstring{$\HH P^3$}{HP3}}
+\author{Yudai Kobayashi}
+\date{}
+\begin{document}
+\begin{abstract}
+Cohn, Kumar and Minton conjecture, from numerical searches, that $\HH P^3$ has no tight simplex of $N$ points for $22\le N\le28$.
+For the endpoint $N=25$ we restrict the symmetries of a hypothetical example $X$.
+In earlier work we showed that $X$ is flat with respect to a unique Jordan frame and that a symmetry of order $5$ has one of two types.
+We exclude one of the two types, show that no symmetry of order $3$ or $4$ fixes the frame elementwise, and conclude that $|\Aut(X)|$ divides $96$ or $240$.
+The proofs do not use a computer. The existence of $X$ remains open.
+\end{abstract}
+\maketitle
+\noindent\textit{Most derivations and programs were made by AI (Claude, Anthropic) under the author's direction. Not peer reviewed.}
+
+\section{Results}
+Points of $\HH P^{3}$ are written $x=(x_1,\dots,x_4)$, $|x|=1$, up to right multiplication by unit quaternions, and $\ip xy=\sum_k\cj{x_k}y_k$. The group $\Sp(4)/\{\pm1\}$ acts from the left.
+Let $X\subset\HH P^3$ be a tight simplex of $25$ points, that is,
+\begin{equation}\label{eq:tight}
+|\ip xy|^2=\tfrac{25-4}{4\cdot24}=\tfrac7{32}\qquad(x\ne y\text{ in }X).
+\end{equation}
+Whether $X$ exists is not known; numerical searches in~\cite{CKM16} suggest that it does not.
+Let $\Aut(X)$ be the stabiliser of $X$ in $\Sp(4)/\{\pm1\}$. We use the following facts from~\cite{Kob26}.
+
+\begin{enumerate}
+\item[(F1)] $X$ is flat with respect to a unique Jordan frame. We choose coordinates such that this is the standard frame; then every $x\in X$ has $|x_1|=\dots=|x_4|=\frac12$.
+\item[(F2)] The $25$ projections $xx^*$ are a basis of $\R e\oplus V_{\rm off}$, where $V_{\rm off}$ is the space of Hermitian matrices with zero diagonal. So the number of points of $X$ fixed by $g\in\Aut(X)$ is the trace of $g$ on $\R e\oplus V_{\rm off}$.
+\item[(F3)] $\Aut(X)$ is finite and permutes the frame. Let $K$ be the kernel of this action; $\Aut(X)/K$ embeds in $S_4$, and the lifts of the elements of $K$ are diagonal matrices.
+\item[(F4)] $|\Aut(X)|=2^a3^b5^c$ with $c\le1$. An element of order $5$ lies in $K$, has no fixed point in $X$, and has a lift $\diag(e^{2\pi g_ku_k/5})_k$ with units $u_k\in\im$, where up to order and signs $(g_k)=(0,0,1,2)$ or $(1,1,2,2)$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+Let $X$ be a tight simplex of $25$ points in $\HH P^3$.
+\begin{enumerate}
+\item[(a)] There is no $g\in\Aut(X)$ of order $5$ of type $(0,0,1,2)$.
+\item[(b)] $K$ has no element of order $3$ or $4$. An element of order $2$ in $K$ has a lift of square $-1$ and fixes exactly one point of $X$.
+\item[(c)] $|K|\in\{1,2,4,5,10\}$; if $|K|=4$ then $K\cong\Z_2^2$, and if $|K|=10$ then $K$ is dihedral.
+\item[(d)] $|\Aut(X)|$ divides $96$ or $240$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+We could not exclude the type $(1,1,2,2)$. In a numerical search with $62$ random starting points no solution of this type was found (\texttt{code/search-type-1122.py}); this is not a proof.
+\end{remark}
+
+\section{Elements of order 2, 3 and 4}
+Let $g\in K$ have the lift $\diag(q_1,\dots,q_4)$ and put $c_k=\operatorname{Re}q_k$. On the $(k,l)$ entries $g$ acts by $y\mapsto q_ky\cj{q_l}$, a map of trace $4c_kc_l$. By (F2) the number of fixed points of $g$ in $X$ is
+\begin{equation}\label{eq:fix}
+f(g)=1+4\sum_{k<l}c_kc_l .
+\end{equation}
+If $x\in X$ is fixed, then $q_kx_k=x_k\lambda$ for all $k$ with one $\lambda$. As $x_k\neq0$,
+\begin{equation}\label{eq:flatfix}
+\text{if $g$ has a fixed point in $X$, then }c_1=c_2=c_3=c_4 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+\emph{Order $3$.} Take the lift of order $3$, so $c_k\in\{1,-\frac12\}$, and let $m\ge1$ be the number of $k$ with $c_k=-\frac12$. By~\eqref{eq:fix}, $f(g)=7,-2,-2,7$ for $m=1,2,3,4$. The value $-2$ is impossible, and $m=1$ contradicts~\eqref{eq:flatfix}. For $m=4$ let $x$ be one of the $18$ points which are not fixed. Then $\operatorname{Re}\ip x{gx}=\sum_k|x_k|^2c_k=-\frac12$, so $|\ip x{gx}|^2\ge\frac14>\frac7{32}$, contrary to~\eqref{eq:tight}.
+
+\emph{Order $2$.} The square of a lift is $1$ or $-1$. If it is $1$, all $c_k=\pm1$, not all equal. If one sign differs from the others, $f(g)=1$, contrary to~\eqref{eq:flatfix}; if there are two of each sign, $f(g)=-7$. So the square is $-1$, all $c_k=0$, and $f(g)=1$.
+
+\emph{Order $4$.} The lift of $g^2$ has square $-1$, so $\operatorname{Re}(q_k^2)=0$ and $c_k=\pm\frac1{\sqrt2}$. Also $f(g)\le f(g^2)=1$. If all signs agree, $f(g)=13$; if there are two of each sign, $f(g)=-3$; in the remaining case $f(g)=1$, contrary to~\eqref{eq:flatfix}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c), (d)]
+By (b) and (F4), $|K|=2^a5^c$ with $c\le1$, and a Sylow $2$-subgroup $P$ of $K$ has exponent at most $2$, so it is elementary abelian. Let $t_1,t_2\in\Sp(4)$ be lifts of generators of a subgroup $\Z_2^2$ of $P$. By (b), $t_1^2=t_2^2=(t_1t_2)^2=-1$, hence $t_1t_2=-t_2t_1$. If $|P|\ge8$, there are three lifts $t_1,t_2,t_3$ of independent elements which anticommute pairwise; then $(t_1t_2t_3)^2=(t_1t_2)^2t_3^2=1$, contrary to (b). So $|P|\le4$.
+
+An element $t\in K$ of order $2$ has a unique fixed point $x\in X$. If $g$ of order $5$ commutes with $t$, then $gx$ is fixed by $t$, so $gx=x$, contrary to (F4). So $K$ has no element of order $10$, and if $|K|=10$, $K$ is dihedral. If $|K|=20$, the Sylow $5$-subgroup is normal by Sylow's theorem, and $P\cong\Z_2^2$ acts on it through the cyclic group $\Aut(\Z_5)$. So some $t\ne1$ in $P$ commutes with it, which is impossible. This proves (c). Since $|\Aut(X)|$ divides $24\,|K|$, (d) follows.
+\end{proof}
+
+\section{Elements of order 5}
+In this section we prove Theorem~\ref{thm:main}(a). Suppose that $g\in\Aut(X)$ has type $(0,0,1,2)$. After permuting the coordinates and conjugating by a diagonal element of $\Sp(4)$ (which moves $X$, but keeps the standard frame) we may assume
+\[
+g=\diag(1,1,e^{\bi\theta},e^{2\bi\theta}),\qquad \theta=2\pi/5 .
+\]
+By (F4), $X$ consists of $5$ orbits of $\langle g\rangle$. We choose a point in each and write it as $x=\frac12(p,1,r,s)$ with unit quaternions $p,r,s$. Put
+\[
+n=\cj r\,\bi\,r,\qquad m=\cj s\,\bi\,s,
+\]
+unit vectors of $\im$. Quantities for a second orbit are marked by a prime. We write $a\cdot b=\operatorname{Re}(\cj ab)$ for the inner product of $\HH=\R^4$.
+
+\begin{lemma}\label{lem:eq}
+For each orbit $n\cdot m=0$. For two different orbits $p\cdot p'=-\frac14$ and
+\begin{equation}\label{eq:gram}
+n\cdot n'+(pn\cj p)\cdot(p'n'\cj{p'})+2\,(pn)\cdot(p'n')=-1,
+\end{equation}
+and the same equation holds with $m,m'$ in place of $n,n'$.
+\end{lemma}
+
+\begin{proof}
+Let $x,x'$ be two of the five points, possibly equal, and put $A=1+\cj pp'$, $R=\cj rr'$, $R_1=\cj r\bi r'$, $S=\cj ss'$, $S_1=\cj s\bi s'$. For $j\in\Z_5$ and $\phi=j\theta$,
+\[
+F(j):=16\,|\ip x{g^jx'}|^2=\big|A+\cos\phi\,R+\sin\phi\,R_1+\cos2\phi\,S+\sin2\phi\,S_1\big|^2 .
+\]
+In $\HH\otimes\C$, with the $\C$-bilinear extension $B$ of the inner product, put $E^\pm=\frac12(R\mp\I R_1)$, $G^\pm=\frac12(S\mp\I S_1)$. The vector inside is $A+E^+z+E^-z^{-1}+G^+z^2+G^-z^{-2}$, $z=e^{\I\phi}$.
+Since $R\cdot R_1=\operatorname{Re}(\cj{r'}r\cj r\bi r')=0$ and $|R|=|R_1|=1$, we have $B(E^\pm,E^\pm)=0$, $B(E^+,E^-)=\frac12$, and the same for $G^\pm$. As $z^5=1$, the Fourier coefficients of $F$ at $1,z,z^2$ are
+\begin{align*}
+\widehat F_0&=|A|^2+2,\\
+\widehat F_1&=2B(A,E^+)+2B(E^-,G^+),\\
+\widehat F_2&=2B(A,G^+)+2B(E^-,G^-).
+\end{align*}
+To evaluate them write $r\cj s=u+w\bj$ with $u,w\in\C=\R+\R\bi$. As $R\cdot S=\operatorname{Re}\big(\cj{(r\cj s)}\,r'\cj{s'}\big)$ and $R_1\cdot S_1=-\operatorname{Re}\big(\cj{(r\cj s)}\,\bi\,r'\cj{s'}\,\bi\big)$, and similarly for $R_1\cdot S$ and $R\cdot S_1$, one finds
+\begin{equation}\label{eq:uw}
+|B(E^-,G^+)|=\tfrac12|u||u'|,\qquad |B(E^-,G^-)|=\tfrac12|w||w'| .
+\end{equation}
+For a unit quaternion $q=u+w\bj$ the $\bi$-component of $q\bi\cj q$ is $|u|^2-|w|^2$. For $q=r\cj s$ it is $\bi\cdot(r\,m\,\cj r)=n\cdot m$. So $|u|^2=\frac12(1+n\cdot m)$ and $|w|^2=\frac12(1-n\cdot m)$.
+
+\emph{Equal points.} Here $F(0)=16$ and $F(j)=\frac72$ for $j\ne0$, so $\widehat F_1=\frac15\cdot\frac{25}2=\frac52$. Now $A=2$, $R=S=1$, $R_1=n$, $S_1=m$, so $B(A,E^+)=1$, $B(E^-,G^+)=\frac14(1+n\cdot m)$, and $\widehat F_1=2+\frac12(1+n\cdot m)$. Hence $n\cdot m=0$. It follows that $|u|^2=|w|^2=\frac12$ for each orbit.
+
+\emph{Different orbits.} Now $F$ is constant, $\widehat F_0=\frac72$ and $\widehat F_1=\widehat F_2=0$. So $|A|^2=\frac32$, i.e.\ $p\cdot p'=-\frac14$. By~\eqref{eq:uw}, $|B(A,E^+)|=|B(E^-,G^+)|=\frac14$ and $|B(A,G^+)|=|B(E^-,G^-)|=\frac14$.
+The real numbers $A\cdot R=\operatorname{Re}(rA\cj{r'})$ and $A\cdot R_1=-\operatorname{Re}(rA\cj{r'}\bi)$ are the components of $Q=rA\cj{r'}$ along $1$ and $\bi$. For any quaternion $Q$ the sum of the squares of these components is $\frac12\big(|Q|^2+\bi\cdot(Q\bi\cj Q)\big)$. Hence
+\[
+\tfrac14=4|B(A,E^+)|^2=\tfrac12\big(\tfrac32+\bi\cdot(rA\cj{r'}\,\bi\,r'\cj A\cj r)\big)=\tfrac12\big(\tfrac32+n\cdot(An'\cj A)\big),
+\]
+so $n\cdot(An'\cj A)=-1$. Expanding $An'\cj A=(1+\cj pp')n'(1+\cj{p'}p)$ gives
+\[
+-1=n\cdot n'+n\cdot(\cj pp'n')+n\cdot(n'\cj{p'}p)+n\cdot(\cj pp'n'\cj{p'}p).
+\]
+The second term is $(pn)\cdot(p'n')$, the third is equal to it (conjugate both arguments), and the last is $(pn\cj p)\cdot(p'n'\cj{p'})$. This is~\eqref{eq:gram}. The same computation with $G^+$ and $s$ in place of $E^+$ and $r$ gives the equation for $m$.
+\end{proof}
+
+Number the orbits by $a=1,\dots,5$. By the lemma $p_1,\dots,p_5$ are the vertices of a regular simplex in the unit sphere of $\HH$. By~\eqref{eq:gram} the vectors $y_a=(n_a,\,p_an_a\cj{p_a},\,\sqrt2\,p_an_a)\in\R^{10}$ have $|y_a|^2=4$ and $y_a\cdot y_b=-1$ for $a\ne b$. So $|\sum_ay_a|^2=20-20=0$, that is,
+\begin{equation}\label{eq:lin}
+\sum_an_a=0,\qquad\sum_ap_an_a\cj{p_a}=0,\qquad\sum_ap_an_a=0 .
+\end{equation}
+Let $U\subset(\im)^5\cong\R^{15}$ be the space of all solutions $(n_a)$ of the linear equations~\eqref{eq:lin}. Both $(n_a)$ and $(m_a)$ lie in $U$, and all their components have length $1$.
+
+\begin{lemma}\label{lem:five}
+$U$ carries the $5$-dimensional irreducible representation of $A_5$, with $A_5$ permuting the five components, and $\sum_an_a\cdot n'_a$ is an invariant inner product on $U$.
+\end{lemma}
+\begin{proof}
+Let $\sigma\in A_5$. The rotation of $\HH$ with $p_a\mapsto p_{\sigma a}$ has the form $q\mapsto hq\cj k$ with unit quaternions $h,k$, unique up to a common sign. Let $\sigma$ map $(n_a)$ to $(n^*_a)$ with $n^*_{\sigma a}=kn_a\cj k$. This is an orthogonal representation on $(\im)^5$, and the three sums in~\eqref{eq:lin} are transformed by $q\mapsto kq\cj k$, $q\mapsto hq\cj h$ and $q\mapsto hq\cj k$, so $U$ is invariant.
+The representation is induced from the stabiliser $A_4$ of one vertex, which acts on $\im$ as the rotation group of a tetrahedron, irreducibly. (We may take the vertex to be $1$ by a right multiplication $p_a\mapsto p_ac$, $n_a\mapsto\cj cn_ac$; then $h=k$ for the stabiliser.) By Frobenius reciprocity it is $3\oplus3'\oplus4\oplus5$, because each of these irreducible representations of $A_5$ contains the $3$-dimensional one of $A_4$ once, and $3+3+4+5=15$.
+The three sums in~\eqref{eq:lin} are equivariant maps to $\im$, $\im$ and $\HH$, and none is zero. The third target is the $4$-dimensional irreducible representation. The first two are $3$-dimensional, and irreducible because their restrictions to $A_4$ are. They are not isomorphic: $h$ and $k$ are given by two $2$-dimensional representations of the binary icosahedral group, and if these were equivalent, $q\mapsto hq\cj k$ would have an invariant line. So the three maps remove $3$, $3'$ and $4$, and $U$ is the remaining summand.
+\end{proof}
+
+We now determine all $(n_a)\in U$ with $|n_1|=\dots=|n_5|$. The map $n\mapsto(|n_a|^2-\frac15\sum_b|n_b|^2)_a$ is an equivariant quadratic map from $U$ to the $4$-dimensional irreducible representation $W=\{t\in\R^5:\sum t_a=0\}$. It is not zero: otherwise $|n_1|^2=\frac15\sum_b|n_b|^2$ on $U$, and $n\mapsto n_1$ would be an injective linear map $U\to\im$. As $\mathrm{Sym}^2U=1\oplus4\oplus5\oplus5$ contains the representation $W$ once, an equivariant quadratic map $U\to W$ is unique up to a factor. So we can use any model.
+
+\emph{The model.} $A_5\cong PSL_2(5)$ acts $2$-transitively on $6$ letters, and $U\cong\{y\in\R^6:\sum_iy_i=0\}$. The group preserves a $1$-factorisation $\{F_1,\dots,F_5\}$ of $K_6$ and permutes the $F_a$ as it permutes $5$ letters; as all subgroups of index $5$ of $A_5$ are conjugate, we may number the $F_a$ compatibly. The quadratic map with components
+\[
+Q_a(y)=\sum_{\{i,j\}\in F_a}y_iy_j,
+\]
+minus their mean, is equivariant, and it is not zero, as $y=e_i-e_j$ shows. So for $y\in U$ corresponding to $(n_a)$,
+\begin{equation}\label{eq:Q}
+|n_1|=\dots=|n_5|\iff Q_1(y)=\dots=Q_5(y).
+\end{equation}
+
+\begin{lemma}\label{lem:sixteen}
+The real solutions $y\ne0$, $\sum y_i=0$, of $Q_1(y)=\dots=Q_5(y)$ are the multiples of the six vectors $v_i=6e_i-(1,1,1,1,1,1)$.
+\end{lemma}
+\begin{proof}
+We solve the equations in the complex projective space $\mathbb P^4$ of $\{\sum y_i=0\}$; they define the $4$ quadrics $Q_a-Q_5=0$, $a\le4$. Write $a(i)$ for the partner of $i$ in $F_a$. The differential of $Q_a$ at $y$ is $h\mapsto\sum_ih_iy_{a(i)}$.
+
+(i) $Q_a(v_i)=-5+1+1=-3$ for all $a$. The differential of $Q_a$ at $v_i$ is $h\mapsto6h_{a(i)}-\sum h_j=6h_{a(i)}$. If these are equal for all $a$, then $h$ is constant on the letters $\ne i$, so $h$ is a multiple of $v_i$. So the $4$ quadrics have independent differentials at $v_i$, and $v_i$ is an isolated solution.
+
+(ii) Let $\omega=e^{2\pi\I/3}$ or its conjugate, let $F_a$ consist of the pairs $D_0,D_1,D_2$ and let $y=\omega^k$ on $D_k$. Then $\sum y_i=0$ and $Q_a(y)=1+\omega^2+\omega^4=0$. For $b\ne a$ the union $F_a\cup F_b$ is a hexagon, so $F_b$ joins any two of the $D_k$ by exactly one edge and $Q_b(y)=\omega+\omega^2+1=0$. We show that these solutions are isolated. Let $D_k=\{i_k,j_k\}$, and let $h$ be a vector with $\sum h_i=0$ on which the five differentials have the same value $c$. Put $s_k=h_{i_k}+h_{j_k}$, $\delta_k=h_{i_k}-h_{j_k}$. For $F_a$ we get $\sum_ks_k\omega^k=c$. For $b\neq a$ put $\varepsilon_k(b)=1$ if $F_b$ joins $i_k$ to $D_{k+1}$, and $-1$ if it joins $i_k$ to $D_{k-1}$. Since $\omega^{k+1}+\omega^{k-1}=-\omega^k$,
+\[
+c=-\tfrac12\sum_ks_k\omega^k+\tfrac{\omega-\omega^2}2\sum_k\varepsilon_k(b)\delta_k\omega^k .
+\]
+The edge of $F_b$ between $D_k$ and $D_{k+1}$ is determined by $\varepsilon_k(b)$ and $\varepsilon_{k+1}(b)$. As the four $F_b$ are disjoint, any two of the four sign vectors $\varepsilon(b)$ differ in at least two of the three places. So they are the four vectors in $\{\pm1\}^3$ with a fixed product, and the columns of the $4\times3$ matrix $(\varepsilon_k(b))$ are orthogonal to each other and to $(1,1,1,1)$. Summing over $b$ gives $4c=-2c$, so $c=0$, and then $\delta_k=0$ for all $k$. Finally $\sum_ks_k=0$ and $\sum_ks_k\omega^k=0$ determine $(s_k)$ up to a factor, and $y$ satisfies these equations. So $h$ is a multiple of $y$, and the solution is isolated.
+
+There are $6$ points in (i) and $5\cdot2=10$ in (ii). They are different: the partition into the $D_k$, and then $\omega$, can be read off from the point. By B\'ezout's inequality the sum of the degrees of the irreducible components of the intersection of $4$ quadrics in $\mathbb P^4$ is at most $2^4=16$~\cite[Cor.~(2.26)]{Vog84}. So there are no other solutions, and the points (ii) are not real.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+By~\eqref{eq:Q} and Lemma~\ref{lem:sixteen}, $(n_a)$ and $(m_a)$ correspond to nonzero real multiples of some $v_i$ and $v_j$. The invariant inner product on $U$ is unique up to a positive factor, so $\sum_an_a\cdot m_a$ is a nonzero multiple of $v_i\cdot v_j$, which is $30$ for $i=j$ and $-6$ for $i\ne j$. So $\sum_an_a\cdot m_a\ne0$. But $n_a\cdot m_a=0$ for all $a$ by Lemma~\ref{lem:eq}, a contradiction.
+\end{proof}
+
+\begin{remark}
+The solutions $(n_a)$ can be written down over $\mathbb Q(\sqrt5)$, and there $\sum_an_a\cdot m_a=\pm5$ or $\pm1$. This is checked in exact arithmetic in \texttt{code/check-order-five.py}, the $16$ points of Lemma~\ref{lem:sixteen} in \texttt{code/check-sixteen-points.py} (the ten non-real ones modulo a prime), and the identities in the proof of Lemma~\ref{lem:eq} numerically in \texttt{code/check-orbit-identities.py}. The proof does not depend on these programs.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{CKM16} H.~Cohn, A.~Kumar and G.~Minton, \emph{Optimal simplices and codes in projective spaces}, Geom. Topol. \textbf{20} (2016), 1289--1357; \href{https://arxiv.org/abs/1308.3188}{arXiv:1308.3188}.
+\bibitem{Kob26} Y.~Kobayashi, \emph{Tight simplices at the end of the gap are flat, with explicit simplices in $\HH P^2$ and $\mathbb OP^2$}, 2026, \url{https://github.com/yudaikobayashi/endpoint-tight-simplices-flat}.
+\bibitem{Vog84} W.~Vogel, \emph{Lectures on Results on Bezout's Theorem}, Tata Institute of Fundamental Research Lectures on Mathematics and Physics \textbf{74}, Springer, 1984.
+\end{thebibliography}
+\end{document}

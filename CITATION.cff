@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below (attribution is required)."
+title: "Symmetries of a tight simplex of 25 points in HP^3"
+type: software
+authors:
+  - family-names: "Kobayashi"
+    given-names: "Yudai"
+    alias: "yudaikobayashi"
+url: "https://github.com/yudaikobayashi/tight-simplex-hp3-25-symmetries"
+license: CC-BY-4.0

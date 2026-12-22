@@ -1,0 +1,5 @@
+*.aux
+*.log
+*.out.tmp
+paper/*.out
+__pycache__/
