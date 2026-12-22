@@ -10,7 +10,8 @@ of 25 points. **Whether X exists remains open.**
 - (a) X has no symmetry of order 5 of type (0,0,1,2). The only type left is (1,1,2,2).
 - (b) K has no element of order 3 or 4; an element of order 2 in K fixes exactly one point of X.
 - (c) |K| is 1, 2, 4, 5 or 10.
-- (d) |Aut(X)| divides 96 or 240.
+- (d) |Aut(X)| divides 96 or 240. (Improved to 48 or 80 in
+  [quaternionic-simplices-fano-planes](https://github.com/yudaikobayashi/quaternionic-simplices-fano-planes), Corollary 7.)
 
 The proof does not use a computer. It uses results of
 [endpoint-tight-simplices-flat](https://github.com/yudaikobayashi/endpoint-tight-simplices-flat):
