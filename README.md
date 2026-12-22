@@ -1,7 +1,8 @@
 # Symmetries of a tight simplex of 25 points in HP³
 
-Cohn, Kumar and Minton (arXiv:1308.3188) conjecture, from numerical searches, that HP³ has no tight
-simplex of N points for 22 ≤ N ≤ 28. This note restricts the symmetries of a hypothetical tight simplex X
+Cohn, Kumar and Minton (arXiv:1308.3188) conjectured, from numerical searches, that HP³ has no tight
+simplex of N points for 22 ≤ N ≤ 28. For N = 28 this is false: an explicit example was published in December 2026
+([blog post](https://github.com/itstorque/itstorque.github.io/tree/main/_blog_posts/2026_12_21_hp3_tight_simplex)). This note restricts the symmetries of a hypothetical tight simplex X
 of 25 points. **Whether X exists remains open.**
 
 **Theorem.** Let K be the group of symmetries of X that fix every element of its Jordan frame.
